@@ -14,7 +14,7 @@ RUN npm ci --no-audit --no-fund --fetch-retries=2 --fetch-timeout=30000 --loglev
 COPY frontend/ ./
 RUN ./node_modules/.bin/tsc --noEmit && ./node_modules/.bin/vite build
 
-FROM nginx:1.27-alpine AS runtime
+FROM nginx:1.30.7-alpine AS runtime
 
 ENV BACKEND_URL=http://127.0.0.1:8000
 ENV NGINX_ENVSUBST_FILTER=^BACKEND_URL$
